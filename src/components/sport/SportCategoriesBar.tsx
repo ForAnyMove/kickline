@@ -28,12 +28,12 @@ export function SportCategoriesBar({
               className={[
                 'relative flex h-13 w-13 shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[10px] border px-2 text-center transition',
                 isSelected
-                  ? 'border-[#223276] ring-1 ring-[#223276] bg-[#223276]'
-                  : 'border-[#E2E8F0] hover:border-[#CBD5E1] bg-white',
+                  ? 'border-navy-800 ring-1 ring-navy-800 bg-navy-800'
+                  : 'border-border-subtle hover:border-border-strong bg-white',
               ].join(' ')}
             >
               {cat.liveCount !== undefined && (
-                <span className={`absolute -top-2 -left-0.5 rounded-full bg-[#EF3B4A] px-[5px] py-[1px] text-[10px] font-bold leading-tight text-white`}>
+                <span className={`absolute -top-2 -left-0.5 rounded-full bg-status-live px-[5px] py-[1px] text-[10px] font-bold leading-tight text-white`}>
                   Live {cat.liveCount}
                 </span>
               )}
@@ -42,7 +42,7 @@ export function SportCategoriesBar({
                 className={
                   isSelected
                     ? 'h-6 w-6 text-[#ffc93cff]'
-                    : 'h-6 w-6 text-[#223276]'
+                    : 'h-6 w-6 text-navy-800'
                 }
               />
             </button>

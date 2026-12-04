@@ -10,13 +10,13 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-40 flex h-[49px] items-end justify-around border-t border-white/10 bg-[#182256] px-2 pb-1 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex h-[49px] items-end justify-around border-t border-white/10 bg-navy-950 px-2 pb-1 md:hidden"
     >
       <NavLink
         to="/"
         end
         className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-[#F6C827]' : 'text-[#CBD5E1]'
+          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-brand-yellow' : 'text-border-strong'
           }`
         }
       >
@@ -27,7 +27,7 @@ export function MobileBottomNav() {
       <NavLink
         to="/sport"
         className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-[#F6C827]' : 'text-[#CBD5E1]'
+          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-brand-yellow' : 'text-border-strong'
           }`
         }
       >
@@ -39,12 +39,12 @@ export function MobileBottomNav() {
       <button
         type="button"
         onClick={openDrawer}
-        className="relative -mb-1.5 flex h-[55px] w-[96px] cursor-pointer flex-col items-center justify-end gap-1 rounded-t-[10px] rounded-b-none bg-[#F6C827] pb-1.5 text-[11px] font-bold leading-none text-[#0F172A] shadow-md"
+        className="relative -mb-1.5 flex h-[55px] w-[96px] cursor-pointer flex-col items-center justify-end gap-1 rounded-t-[10px] rounded-b-none bg-brand-yellow pb-1.5 text-[11px] font-bold leading-none text-text-primary shadow-md"
       >
         <SvgIcon name="betslip" className="h-[22px] w-[22px]" />
         <span className='mb-1'>My Bets</span>
         {picksCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EF3B4A] px-1 text-[9px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-live px-1 text-[9px] font-bold text-white">
             {picksCount}
           </span>
         )}
@@ -53,7 +53,7 @@ export function MobileBottomNav() {
       <NavLink
         to="/casino"
         className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-[#F6C827]' : 'text-[#CBD5E1]'
+          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-brand-yellow' : 'text-border-strong'
           }`
         }
       >
@@ -64,7 +64,7 @@ export function MobileBottomNav() {
       <NavLink
         to="/promotions"
         className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-[#F6C827]' : 'text-[#CBD5E1]'
+          `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-none ${isActive ? 'text-brand-yellow' : 'text-border-strong'
           }`
         }
       >

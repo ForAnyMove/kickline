@@ -27,12 +27,12 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
   return (
     <section
       id="recommended"
-      className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white shadow-2xs"
+      className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
     >
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex h-[44px] w-full cursor-pointer items-center justify-between bg-[#223276] px-4 text-left"
+        className="flex h-[44px] w-full cursor-pointer items-center justify-between bg-navy-800 px-4 text-left"
       >
         <h2 className="text-[14px] font-semibold text-white">
           Recommended bets
@@ -46,22 +46,22 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
       </button>
 
       {isOpen && (
-        <div className="grid grid-cols-1 gap-3 p-3.5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {bets.map((bet) => (
             <div
               key={bet.id}
-              className="flex flex-col justify-between rounded-[8px] border border-[#E2E8F0] bg-[#FAFBFD] p-3.5"
+              className="flex flex-col justify-between rounded-[8px] border border-border-subtle bg-surface-soft p-3.5"
             >
               <div>
                 {/* Header: Odds + Win boost */}
                 <div className="flex items-center justify-between">
-                  <div className="text-xs text-[#475569]">
+                  <div className="text-xs text-text-body">
                     Odds{' '}
-                    <strong className="text-[15px] font-extrabold text-[#0F172A]">
+                    <strong className="text-[15px] font-extrabold text-text-primary">
                       {bet.totalOdds.toFixed(2)}
                     </strong>
                   </div>
-                  <span className="rounded-[4px] bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-semibold text-[#15803D]">
+                  <span className="rounded-[4px] bg-status-success-bg px-2 py-0.5 text-[10px] font-semibold text-status-success-dark">
                     {bet.boostLabel}
                   </span>
                 </div>
@@ -74,14 +74,14 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
                       className="flex items-start justify-between gap-2 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-[#0F172A]">
+                        <p className="truncate font-semibold text-text-primary">
                           {leg.pickLabel}
                         </p>
-                        <p className="truncate text-[11px] text-[#64748B]">
+                        <p className="truncate text-[11px] text-text-muted">
                           {leg.matchLabel}
                         </p>
                       </div>
-                      <span className="shrink-0 font-bold text-[#0F172A]">
+                      <span className="shrink-0 font-bold text-text-primary">
                         {leg.odds.toFixed(2)}
                       </span>
                     </div>
@@ -90,14 +90,14 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
               </div>
 
               {/* Footer: Code + Add button */}
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
-                <span className="text-[11px] font-medium text-[#64748B]">
-                  Code: <strong className="text-[#0F172A]">{bet.code}</strong>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                <span className="text-[11px] font-medium text-text-muted">
+                  Code: <strong className="text-text-primary">{bet.code}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => handleAddToBetslip(bet)}
-                  className="h-8 cursor-pointer rounded-[6px] bg-[#F6C827] px-3 text-xs font-semibold text-[#0F172A] transition hover:bg-[#EAB915]"
+                  className="h-8 cursor-pointer rounded-[6px] bg-brand-yellow px-3 text-xs font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
                 >
                   Add to betslip
                 </button>

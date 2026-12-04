@@ -27,7 +27,9 @@ export function App() {
             <Route index element={<HomePage />} />
             <Route path="/sport" element={<SportPage />} />
             <Route path="/casino" element={<CasinoPage />} />
+            <Route path="/casino/:categoryId" element={<CasinoPage />} />
             <Route path="/virtuals" element={<VirtualsPage />} />
+            <Route path="/virtuals/:categoryId" element={<VirtualsPage />} />
             <Route path="/promotions" element={<PromotionsPage />} />
             {NAV_ITEMS.filter(
               (item) =>

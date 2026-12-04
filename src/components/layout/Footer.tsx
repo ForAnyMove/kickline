@@ -1,9 +1,9 @@
 export function Footer() {
   return (
-    <footer className="w-full bg-[#182256] py-10 text-[#94A3B8]">
+    <footer className="w-full bg-navy-950 py-10 text-text-subtle">
       <div className="mx-auto max-w-[1200px] space-y-4 px-4 text-[13px] leading-relaxed">
         <div className="flex items-start gap-3">
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#64748B] text-xs font-bold text-white">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-text-muted text-xs font-bold text-white">
             18+
           </span>
           <p className="max-w-[820px]">

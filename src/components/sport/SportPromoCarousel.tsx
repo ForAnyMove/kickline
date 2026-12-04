@@ -29,7 +29,7 @@ export function SportPromoCarousel({ cards }: SportPromoCarouselProps) {
         {cards.map((card) => (
           <div
             key={card.id}
-            className="relative h-[176px] w-[300px] shrink-0 overflow-hidden rounded-[10px] bg-[#162364] sm:w-[356px]"
+            className="relative h-[176px] w-[300px] shrink-0 overflow-hidden rounded-[10px] bg-banner-deep sm:w-[356px]"
           >
             <img
               src={card.imageUrl}
@@ -40,14 +40,14 @@ export function SportPromoCarousel({ cards }: SportPromoCarouselProps) {
             <div className="relative z-10 flex h-full max-w-[60%] flex-col justify-between p-4">
               <div>
                 <h2 className="text-[18px] font-extrabold leading-[1.1] tracking-tight">
-                  <span className="block text-[#FFC93C]">
+                  <span className="block text-brand-gold">
                     {card.titleHighlight}
                   </span>
                   {card.titleRest && (
                     <span className="block text-white">{card.titleRest}</span>
                   )}
                 </h2>
-                <p className="mt-1.5 text-[11px] leading-snug text-[#03FAEF]">
+                <p className="mt-1.5 text-[11px] leading-snug text-brand-cyan">
                   {card.subtitle}
                 </p>
               </div>
@@ -55,7 +55,7 @@ export function SportPromoCarousel({ cards }: SportPromoCarouselProps) {
               <div>
                 <Link
                   to={card.ctaPath}
-                  className="inline-flex h-8 items-center justify-center rounded-[6px] bg-[#F6C827] px-3.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#EAB915]"
+                  className="inline-flex h-8 items-center justify-center rounded-[6px] bg-brand-yellow px-3.5 text-xs font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
                 >
                   {card.ctaLabel}
                 </Link>
@@ -76,8 +76,8 @@ export function SportPromoCarousel({ cards }: SportPromoCarouselProps) {
             className={[
               'h-2 cursor-pointer rounded-full transition-all',
               activeDot === idx
-                ? 'w-5 bg-[#F6C827]'
-                : 'w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]',
+                ? 'w-5 bg-brand-yellow'
+                : 'w-2 bg-border-strong hover:bg-text-subtle',
             ].join(' ')}
           />
         ))}

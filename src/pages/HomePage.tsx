@@ -16,10 +16,10 @@ export function HomePage() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-[1200px] space-y-6 px-4 py-6">
-        <div className="h-[384px] animate-pulse rounded-[12px] bg-[#E2E8F0]" />
+        <div className="h-[384px] animate-pulse rounded-[12px] bg-border-subtle" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
-          <div className="h-[410px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
-          <div className="h-[337px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
+          <div className="h-[410px] animate-pulse rounded-[10px] bg-border-subtle" />
+          <div className="h-[337px] animate-pulse rounded-[10px] bg-border-subtle" />
         </div>
       </div>
     )
@@ -28,7 +28,7 @@ export function HomePage() {
   if (isError || !data) {
     return (
       <div className="mx-auto max-w-[1200px] px-4 py-12 text-center">
-        <p className="text-sm font-medium text-[#DC2626]">
+        <p className="text-sm font-medium text-status-danger">
           Failed to load home page data.
         </p>
       </div>
@@ -43,7 +43,7 @@ export function HomePage() {
       {/* Featured Matches + Bet Slip */}
       <section
         aria-label="Sportsbook featured matches and bet slip"
-        className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_340px]"
+        className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_310px] xl:grid-cols-[1fr_340px]"
       >
         <FeaturedMatches matches={data.featuredMatches} />
         <BetSlip />
@@ -60,7 +60,7 @@ export function HomePage() {
 
       {/* Payment Methods Strip */}
       <div className="flex h-[77px] items-center justify-center text-center">
-        <p className="text-[13px] font-medium text-[#64748B]">
+        <p className="text-[13px] font-medium text-text-muted">
           {data.paymentMethods.join(' · ')}
         </p>
       </div>

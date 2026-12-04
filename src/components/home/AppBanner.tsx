@@ -7,7 +7,7 @@ interface AppBannerProps {
 export function AppBanner({ banner }: AppBannerProps) {
   return (
     <section aria-label="Mobile app download">
-      <div className="relative flex min-h-[222px] items-center overflow-hidden rounded-[12px] bg-gradient-to-r from-[#09153E] via-[#132563] to-[#2B1B5E] px-6 py-8 sm:px-10">
+      <div className="relative flex min-h-[222px] items-center overflow-hidden rounded-[12px] bg-gradient-to-r from-app-start via-app-mid to-app-end px-6 py-8 sm:px-10">
         {/* Background Artwork */}
         <img
           src={banner.imageUrl}
@@ -26,7 +26,7 @@ export function AppBanner({ banner }: AppBannerProps) {
           <div className="pt-1">
             <a
               href={banner.downloadUrl}
-              className="inline-flex h-10 items-center justify-center rounded-[8px] bg-[#F6C827] px-4 text-xs sm:text-sm font-semibold text-[#0F172A] transition hover:bg-[#EAB915]"
+              className="inline-flex h-10 items-center justify-center rounded-[8px] bg-brand-yellow px-4 text-xs sm:text-sm font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
             >
               {banner.ctaLabel}
             </a>

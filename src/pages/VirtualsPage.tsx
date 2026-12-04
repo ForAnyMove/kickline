@@ -11,8 +11,8 @@ export function VirtualsPage() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-[1200px] space-y-4 px-4 py-6">
-        <div className="h-[384px] animate-pulse rounded-[12px] bg-[#E2E8F0]" />
-        <div className="h-[137px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
+        <div className="h-[384px] animate-pulse rounded-[12px] bg-border-subtle" />
+        <div className="h-[137px] animate-pulse rounded-[10px] bg-border-subtle" />
       </div>
     )
   }
@@ -20,12 +20,12 @@ export function VirtualsPage() {
   if (isError || !data) {
     return (
       <div className="mx-auto max-w-[1200px] px-4 py-12 text-center">
-        <p className="text-sm font-medium text-[#DC2626]">
+        <p className="text-sm font-medium text-status-danger">
           Failed to load virtuals data.
         </p>
       </div>
     )
   }
 
-  return <GameLobbyView data={data} />
+  return <GameLobbyView data={data} basePath="/virtuals" backLabel="All Virtuals" />
 }

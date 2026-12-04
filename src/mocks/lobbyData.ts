@@ -7,37 +7,37 @@ const SAMPLE_GAMES: LobbyGameCard[] = [
     id: 'g-anubis',
     title: 'Hand of Anubis',
     provider: 'Hacksaw',
-    gradient: 'from-[#0F3D2E] via-[#1B5E20] to-[#0A291E]',
+    gradient: 'from-emerald-950 via-emerald-800 to-emerald-950',
   },
   {
     id: 'g-skyward',
     title: 'Skyward',
     provider: 'BetGames',
-    gradient: 'from-[#1E3A8A] via-[#3B82F6] to-[#0F172A]',
+    gradient: 'from-blue-900 via-blue-500 to-text-primary',
   },
   {
     id: 'g-mines',
     title: 'MINES',
     provider: 'Spribe',
-    gradient: 'from-[#0284C7] via-[#0EA5E9] to-[#0369A1]',
+    gradient: 'from-sky-600 via-sky-500 to-sky-700',
   },
   {
     id: 'g-clover',
     title: 'CLOVER SMASH!',
     provider: 'Kickline',
-    gradient: 'from-[#7F1D1D] via-[#DC2626] to-[#450A0A]',
+    gradient: 'from-red-900 via-status-danger to-red-950',
   },
   {
     id: 'g-gates',
     title: 'Gates of Olympus',
     provider: 'Pragmatic',
-    gradient: 'from-[#581C87] via-[#9333EA] to-[#3B0764]',
+    gradient: 'from-purple-900 via-purple-600 to-purple-950',
   },
   {
     id: 'g-aviator',
     title: 'Aviator',
     provider: 'Spribe',
-    gradient: 'from-[#881337] via-[#E11D48] to-[#4C0519]',
+    gradient: 'from-rose-900 via-rose-600 to-rose-950',
   },
 ]
 
@@ -50,11 +50,11 @@ function makeGames(prefix: string, markNew = false): LobbyGameCard[] {
 }
 
 const WINNERS = [
-  { id: 'w1', userMask: '2***9', amount: '₦840,000', accentColor: 'bg-[#1D4ED8]' },
-  { id: 'w2', userMask: '2***5', amount: '₦652,500', accentColor: 'bg-[#7F1D1D]' },
-  { id: 'w3', userMask: '3***9', amount: '₦1.6M', accentColor: 'bg-[#4C1D95]' },
-  { id: 'w4', userMask: '2***9', amount: '₦2.1M', accentColor: 'bg-[#1E3A8A]' },
-  { id: 'w5', userMask: '2***9', amount: '₦1.8M', accentColor: 'bg-[#92400E]' },
+  { id: 'w1', userMask: '2***9', amount: '₦840,000', accentColor: 'bg-blue-700' },
+  { id: 'w2', userMask: '2***5', amount: '₦652,500', accentColor: 'bg-red-900' },
+  { id: 'w3', userMask: '3***9', amount: '₦1.6M', accentColor: 'bg-violet-900' },
+  { id: 'w4', userMask: '2***9', amount: '₦2.1M', accentColor: 'bg-blue-900' },
+  { id: 'w5', userMask: '2***9', amount: '₦1.8M', accentColor: 'bg-amber-800' },
 ]
 
 export const MOCK_CASINO_DATA: LobbyPageData = {

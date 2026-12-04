@@ -37,7 +37,7 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
     <section aria-labelledby="promotions-heading">
       <h2
         id="promotions-heading"
-        className="mb-3.5 text-[20px] font-bold tracking-tight text-[#0F172A]"
+        className="mb-3.5 text-[20px] font-bold tracking-tight text-text-primary"
       >
         Promotions
       </h2>
@@ -51,7 +51,7 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
         {promotions.map((promo) => (
           <div
             key={promo.id}
-            className="relative h-[171px] w-[84%] shrink-0 snap-start overflow-hidden rounded-[10px] bg-gradient-to-r from-[#131F56] via-[#243284] to-[#541C8B] shadow-xs sm:w-[68%] md:w-auto"
+            className="relative h-[171px] w-[84%] shrink-0 snap-start overflow-hidden rounded-[10px] bg-gradient-to-r from-promo-start via-promo-mid to-promo-end shadow-xs sm:w-[68%] md:h-[192px] md:w-auto lg:h-[171px]"
           >
             {/* Background Artwork */}
             <img
@@ -74,7 +74,7 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
               <div>
                 <Link
                   to={promo.ctaPath}
-                  className="inline-flex h-8 items-center justify-center rounded-[6px] bg-[#F6C827] px-3.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#EAB915]"
+                  className="inline-flex h-8 items-center justify-center rounded-[6px] bg-brand-yellow px-3.5 text-xs font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
                 >
                   {promo.ctaLabel}
                 </Link>
@@ -98,8 +98,8 @@ export function PromotionsSection({ promotions }: PromotionsSectionProps) {
                 className={[
                   'h-1.5 cursor-pointer rounded-full transition-all',
                   isActive
-                    ? 'w-5 bg-[#F6C827]'
-                    : 'w-1.5 bg-[#CBD5E1] hover:bg-[#94A3B8]',
+                    ? 'w-5 bg-brand-yellow'
+                    : 'w-1.5 bg-border-strong hover:bg-text-subtle',
                 ].join(' ')}
               />
             )

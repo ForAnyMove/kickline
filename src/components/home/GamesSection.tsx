@@ -39,22 +39,22 @@ export function GamesSection({ categories }: GamesSectionProps) {
     <section aria-labelledby="games-heading">
       <h2
         id="games-heading"
-        className="mb-3.5 text-[20px] font-bold tracking-tight text-[#0F172A]"
+        className="mb-3.5 text-[20px] font-bold tracking-tight text-text-primary"
       >
         Games
       </h2>
 
-      {/* Mobile: 2-row horizontal snap-scroll | Desktop: 4-col grid */}
+      {/* Mobile: 2-row horizontal snap-scroll | Tablet & Desktop: 4-col grid */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="no-scrollbar grid snap-x snap-mandatory grid-flow-col grid-rows-2 auto-cols-[44%] gap-3 overflow-x-auto scroll-smooth pt-3 sm:auto-cols-[36%] lg:grid-flow-row lg:grid-rows-none lg:grid-cols-4 lg:overflow-visible"
+        className="no-scrollbar grid snap-x snap-mandatory grid-flow-col grid-rows-2 auto-cols-[44%] gap-3 overflow-x-auto scroll-smooth pt-3 sm:auto-cols-[36%] md:grid-flow-row md:grid-rows-none md:grid-cols-4 md:overflow-visible"
       >
         {categories.map((category) => (
           <Link
             key={category.id}
             to={category.path}
-            className="group relative block h-[104px] w-full snap-start overflow-visible rounded-[10px] bg-[#0742A8] shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:h-[118px] lg:h-[137px]"
+            className="group relative block h-[104px] w-full snap-start overflow-visible rounded-[10px] bg-tile-blue shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:h-[114px] md:h-[112px] lg:h-[128px] xl:h-[137px]"
           >
             {/* Rounded background & glow container */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[10px]">
@@ -74,7 +74,7 @@ export function GamesSection({ categories }: GamesSectionProps) {
 
             {/* Optional NEW badge */}
             {category.isNew && (
-              <span className="absolute left-2 top-2 z-10 rounded-[4px] bg-[#F6C827] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0F172A]">
+              <span className="absolute left-2 top-2 z-10 rounded-[4px] bg-brand-yellow px-1.5 py-0.5 text-[10px] font-bold uppercase text-text-primary">
                 NEW
               </span>
             )}
@@ -95,7 +95,7 @@ export function GamesSection({ categories }: GamesSectionProps) {
 
       {/* Mobile Pagination Dots */}
       {columnsCount > 1 && (
-        <div className="mt-3 flex items-center justify-center gap-1.5 lg:hidden">
+        <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
           {Array.from({ length: columnsCount }).map((_, idx) => {
             const isActive = idx === activeDot
             return (
@@ -107,8 +107,8 @@ export function GamesSection({ categories }: GamesSectionProps) {
                 className={[
                   'h-1.5 cursor-pointer rounded-full transition-all',
                   isActive
-                    ? 'w-5 bg-[#F6C827]'
-                    : 'w-1.5 bg-[#CBD5E1] hover:bg-[#94A3B8]',
+                    ? 'w-5 bg-brand-yellow'
+                    : 'w-1.5 bg-border-strong hover:bg-text-subtle',
                 ].join(' ')}
               />
             )

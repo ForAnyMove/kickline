@@ -59,9 +59,9 @@ export function SportPage() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-[1200px] space-y-4 px-4 py-6">
-        <div className="h-[176px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
-        <div className="h-[110px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
-        <div className="h-[260px] animate-pulse rounded-[10px] bg-[#E2E8F0]" />
+        <div className="h-[176px] animate-pulse rounded-[10px] bg-border-subtle" />
+        <div className="h-[110px] animate-pulse rounded-[10px] bg-border-subtle" />
+        <div className="h-[260px] animate-pulse rounded-[10px] bg-border-subtle" />
       </div>
     )
   }
@@ -69,7 +69,7 @@ export function SportPage() {
   if (isError || !data) {
     return (
       <div className="mx-auto max-w-[1200px] px-4 py-12 text-center">
-        <p className="text-sm font-medium text-[#DC2626]">
+        <p className="text-sm font-medium text-status-danger">
           Failed to load sport data.
         </p>
       </div>
@@ -81,13 +81,20 @@ export function SportPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-5 px-4 pt-5 pb-10">
-      {/* Top Promo Slider */}
-      <SportPromoCarousel cards={data.promoCards} />
+    <div className="w-full">
+      {/* Top Promo Slider on Navy Backdrop */}
+      <div className="w-full bg-navy-950 pt-5 pb-9">
+        <div className="mx-auto max-w-[1200px] px-4">
+          <SportPromoCarousel cards={data.promoCards} />
+        </div>
+      </div>
 
-      {/* QuickLinks */}
-      <section className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white shadow-2xs">
-        <div className="flex h-[42px] items-center bg-[#223276] px-4">
+      {/* Main Sport Content with 20px Rounded Top Corners */}
+      <div className="relative z-10 -mt-5 rounded-t-[20px] bg-surface-page pt-5 pb-10">
+        <div className="mx-auto max-w-[1200px] space-y-5 px-4">
+          {/* QuickLinks */}
+      <section className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs">
+        <div className="flex h-[42px] items-center bg-navy-800 px-4">
           <h2 className="text-[14px] font-semibold text-white">QuickLinks</h2>
         </div>
         <div className="grid grid-cols-2 gap-2.5 p-3.5 sm:grid-cols-4">
@@ -96,9 +103,9 @@ export function SportPage() {
               key={ql.id}
               type="button"
               onClick={() => scrollToSection(ql.targetId)}
-              className="flex h-12.5 cursor-pointer items-center gap-2.5 rounded-[8px] border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 text-left text-xs font-semibold text-[#0F172A] transition hover:border-[#223276] hover:bg-[#F1F5F9]"
+              className="flex h-12.5 cursor-pointer items-center gap-2.5 rounded-[8px] border border-border-subtle bg-surface-soft px-3.5 text-left text-xs font-semibold text-text-primary transition hover:border-navy-800 hover:bg-surface-page"
             >
-              <SvgIcon name={ql.icon} className="h-6 w-6 text-[#223276]" />
+              <SvgIcon name={ql.icon} className="h-6 w-6 text-navy-800" />
               <span className="truncate">{ql.label}</span>
             </button>
           ))}
@@ -118,9 +125,9 @@ export function SportPage() {
       {/* Top Leagues */}
       <section
         id="top-leagues"
-        className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white shadow-2xs"
+        className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
       >
-        <div className="flex h-[42px] items-center bg-[#223276] px-4">
+        <div className="flex h-[42px] items-center bg-navy-800 px-4">
           <h2 className="text-[14px] font-semibold text-white">Top leagues</h2>
         </div>
         <div className="flex flex-wrap gap-2.5 p-3.5">
@@ -138,14 +145,14 @@ export function SportPage() {
                 className={[
                   'cursor-pointer rounded-[8px] border px-3.5 py-2 text-left transition',
                   isSelected
-                    ? 'border-[#223276] bg-[#EEF2FF]'
-                    : 'border-[#E2E8F0] bg-[#FAFBFD] hover:border-[#CBD5E1]',
+                    ? 'border-navy-800 bg-surface-active-tint'
+                    : 'border-border-subtle bg-surface-soft hover:border-border-strong',
                 ].join(' ')}
               >
-                <p className="text-xs font-bold text-[#0F172A]">
+                <p className="text-xs font-bold text-text-primary">
                   {league.name}
                 </p>
-                <p className="text-[11px] text-[#64748B]">{league.country}</p>
+                <p className="text-[11px] text-text-muted">{league.country}</p>
               </button>
             )
           })}
@@ -155,18 +162,18 @@ export function SportPage() {
       {/* Search + Tabs + Market Pills */}
       <section id="search" className="space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-subtle" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search teams or leagues"
-            className="h-10 w-full rounded-[8px] border border-[#E2E8F0] bg-white pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#223276] focus:outline-none"
+            className="h-10 w-full rounded-[8px] border border-border-subtle bg-white pl-10 pr-4 text-sm text-text-primary placeholder:text-text-subtle focus:border-navy-800 focus:outline-none"
           />
         </div>
 
         {/* Live / Highlights / Upcoming / Outrights */}
-        <div className="grid grid-cols-4 rounded-[8px] bg-[#E2E8F0]/70 p-1">
+        <div className="grid grid-cols-4 rounded-[8px] bg-border-subtle/70 p-1">
           {(
             [
               { id: 'live', label: 'Live', hasDot: true },
@@ -184,12 +191,12 @@ export function SportPage() {
                 className={[
                   'flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-xs sm:text-sm font-semibold transition',
                   isActive
-                    ? 'bg-white text-[#0F172A] shadow-2xs'
-                    : 'text-[#475569] hover:text-[#0F172A]',
+                    ? 'bg-white text-text-primary shadow-2xs'
+                    : 'text-text-body hover:text-text-primary',
                 ].join(' ')}
               >
                 {'hasDot' in tab && tab.hasDot && (
-                  <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+                  <span className="h-2 w-2 rounded-full bg-status-success" />
                 )}
                 <span>{tab.label}</span>
               </button>
@@ -209,8 +216,8 @@ export function SportPage() {
                 className={[
                   'h-9 cursor-pointer rounded-[8px] px-4 text-xs font-semibold transition',
                   isActive
-                    ? 'bg-[#223276] text-white'
-                    : 'border border-[#E2E8F0] bg-white text-[#334155] hover:bg-[#F8FAFC]',
+                    ? 'bg-navy-800 text-white'
+                    : 'border border-border-subtle bg-white text-text-secondary hover:bg-surface-muted',
                 ].join(' ')}
               >
                 {market}
@@ -224,7 +231,7 @@ export function SportPage() {
           <button
             type="button"
             onClick={() => setSelectedLeagueId('all')}
-            className="cursor-pointer rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1.5 font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="cursor-pointer rounded-[6px] border border-border-subtle bg-white px-3 py-1.5 font-semibold text-text-primary hover:bg-surface-muted"
           >
             Leagues:{' '}
             {selectedLeagueId === 'all'
@@ -235,7 +242,7 @@ export function SportPage() {
           <button
             type="button"
             onClick={() => setSortLiveFirst((prev) => !prev)}
-            className="cursor-pointer rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1.5 font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="cursor-pointer rounded-[6px] border border-border-subtle bg-white px-3 py-1.5 font-semibold text-text-primary hover:bg-surface-muted"
           >
             Sort: {sortLiveFirst ? 'Live first' : 'Default'}
           </button>
@@ -245,7 +252,7 @@ export function SportPage() {
       {/* Matches List by League */}
       <section id="matches" className="space-y-4">
         {filteredLeagues.length === 0 ? (
-          <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B]">
+          <div className="rounded-[10px] border border-border-subtle bg-white p-8 text-center text-sm text-text-muted">
             No matches found for the current filters.
           </div>
         ) : (
@@ -258,34 +265,36 @@ export function SportPage() {
       {/* Recent Big Winners */}
       <section
         id="winners"
-        className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white shadow-2xs"
+        className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
       >
-        <div className="flex h-[44px] items-center justify-between bg-[#223276] px-4">
+        <div className="flex h-[44px] items-center justify-between bg-navy-800 px-4">
           <h2 className="text-[14px] font-semibold text-white">
             Recent big winners
           </h2>
-          <span className="text-xs text-[#A5B4FC]">sample data</span>
+          <span className="text-xs text-brand-indigo">sample data</span>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-[#EEF2F6] md:grid-cols-2 md:divide-x">
+        <div className="grid grid-cols-1 divide-y divide-border-divider md:grid-cols-2 md:divide-x">
           {data.recentWinners.map((winner) => (
             <div
               key={winner.id}
               className="flex items-center justify-between px-4 py-2.5 text-xs"
             >
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[#16A34A]">
+                <span className="font-bold text-status-success">
                   {winner.amount}
                 </span>
-                <span className="text-[#64748B]">{winner.userMask}</span>
+                <span className="text-text-muted">{winner.userMask}</span>
               </div>
-              <span className="rounded-[4px] bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-medium text-[#334155]">
+              <span className="rounded-[4px] bg-surface-page px-2 py-0.5 text-[11px] font-medium text-text-secondary">
                 {winner.betType}
               </span>
             </div>
           ))}
         </div>
       </section>
+        </div>
+      </div>
     </div>
   )
 }

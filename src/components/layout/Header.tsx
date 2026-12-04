@@ -13,6 +13,7 @@ const UTILITY_NAV: { id: string; label: string; icon: IconName; to: string }[] =
 ]
 
 const MOBILE_PRIMARY_COUNT = 6
+const TABLET_PRIMARY_COUNT = 10
 
 export function Header() {
   const picksCount = useBetslipStore((state) => state.picks.length)
@@ -22,18 +23,20 @@ export function Header() {
 
   const mobilePrimaryItems = NAV_ITEMS.slice(0, MOBILE_PRIMARY_COUNT)
   const mobileOverflowItems = NAV_ITEMS.slice(MOBILE_PRIMARY_COUNT)
+  const tabletPrimaryItems = NAV_ITEMS.slice(0, TABLET_PRIMARY_COUNT)
+  const tabletOverflowItems = NAV_ITEMS.slice(TABLET_PRIMARY_COUNT)
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-md">
       {/* Top Bar */}
-      <div className="h-[58px] bg-[#182256]">
+      <div className="h-[58px] bg-navy-950">
         <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-4">
           <Link
             to="/"
             className="flex items-center text-[24px] font-extrabold tracking-tight select-none"
           >
             <span className="text-white">Kick</span>
-            <span className="text-[#F6C827]">line</span>
+            <span className="text-brand-yellow">line</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -41,24 +44,24 @@ export function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              className="flex h-9 cursor-pointer items-center gap-2 rounded-[6px] border border-[#3E4E94] bg-[#223276]/80 px-3 text-[13px] font-medium text-white transition hover:bg-[#2D4092]"
+              className="flex h-9 cursor-pointer items-center gap-2 rounded-[6px] bg-white/15 px-3 text-[13px] font-medium text-white transition hover:bg-white/20"
             >
-              <SvgIcon name="betslip" className="h-[18px] w-[18px] text-[#CBD5E1]" />
+              <SvgIcon name="betslip" className="h-[18px] w-[18px] text-white" />
               <span className="hidden sm:inline">Betslip</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F6C827] px-1.5 text-[11px] font-bold text-[#0F172A]">
+              <span className="inline-flex h-5 min-w-6 items-center justify-center rounded-full bg-brand-yellow px-1.5 text-[11px] font-bold text-text-primary">
                 {picksCount}
               </span>
             </button>
 
             <button
               type="button"
-              className="h-9 cursor-pointer rounded-[6px] border border-[#3E4E94] bg-[#223276]/60 px-4 text-[13px] font-medium text-white transition hover:bg-[#2D4092]"
+              className="h-9 cursor-pointer rounded-[6px] border border-navy-600 bg-navy-800/60 px-4 text-[13px] font-medium text-white transition hover:bg-navy-500"
             >
               Log in
             </button>
             <button
               type="button"
-              className="h-9 cursor-pointer rounded-[6px] bg-[#F6C827] px-4 text-[13px] font-semibold text-[#0F172A] transition hover:bg-[#EAB915]"
+              className="h-9 cursor-pointer rounded-[6px] bg-brand-yellow px-4 text-[13px] font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
             >
               Register
             </button>
@@ -69,7 +72,7 @@ export function Header() {
       {/* Category Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="relative border-t border-white/10 bg-[#223276]"
+        className="relative border-t border-white/10 bg-navy-800"
       >
         {/* Mobile Navigation: 6 items + dropdown toggle arrow (no horizontal scroll) */}
         <div className="flex h-[70px] w-full items-stretch md:hidden">
@@ -86,8 +89,8 @@ export function Header() {
                     [
                       'flex h-full flex-col items-center justify-start gap-1 px-1 pt-2.5 text-center text-[10px] font-medium leading-[1.15] transition-colors',
                       isActive
-                        ? 'bg-[#2C3E8D] text-white'
-                        : 'text-[#CBD5E1] hover:bg-white/5 hover:text-white',
+                        ? 'bg-navy-750 text-white'
+                        : 'text-border-strong hover:bg-white/5 hover:text-white',
                     ].join(' ')
                   }
                 >
@@ -97,8 +100,8 @@ export function Header() {
                         className={[
                           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors',
                           isActive
-                            ? 'bg-[#F6C827] text-[#182256]'
-                            : 'text-[#CBD5E1]',
+                            ? 'bg-brand-yellow text-navy-950'
+                            : 'text-border-strong',
                         ].join(' ')}
                       >
                         <SvgIcon name={iconName} className="h-5 w-5" />
@@ -118,8 +121,8 @@ export function Header() {
             aria-expanded={mobileMoreOpen}
             aria-label="More navigation items"
             className={[
-              'flex w-10 shrink-0 cursor-pointer items-center justify-center border-l border-white/10 text-[#CBD5E1] transition-colors hover:bg-white/10 hover:text-white',
-              mobileMoreOpen ? 'bg-[#2C3E8D] text-[#F6C827]' : '',
+              'flex w-10 shrink-0 cursor-pointer items-center justify-center border-l border-white/10 text-border-strong transition-colors hover:bg-white/10 hover:text-white',
+              mobileMoreOpen ? 'bg-navy-750 text-brand-yellow' : '',
             ].join(' ')}
           >
             <ChevronDown
@@ -133,7 +136,7 @@ export function Header() {
 
         {/* Mobile Styled Dropdown Menu */}
         {mobileMoreOpen && (
-          <div className="absolute inset-x-0 top-full z-50 border-t border-white/10 bg-[#1B2864] p-3 shadow-xl md:hidden">
+          <div className="absolute inset-x-0 top-full z-50 border-t border-white/10 bg-navy-850 p-3 shadow-xl md:hidden">
             <div className="grid grid-cols-3 gap-2">
               {mobileOverflowItems.map((item) => {
                 const iconName = `nav-${item.id}` as IconName
@@ -146,8 +149,8 @@ export function Header() {
                       [
                         'flex items-center gap-2 rounded-[8px] px-2.5 py-2 text-[11px] font-medium transition-colors',
                         isActive
-                          ? 'bg-[#F6C827] font-semibold text-[#0F172A]'
-                          : 'bg-white/5 text-[#E2E8F0] hover:bg-white/10 hover:text-white',
+                          ? 'bg-brand-yellow font-semibold text-text-primary'
+                          : 'bg-white/5 text-border-subtle hover:bg-white/10 hover:text-white',
                       ].join(' ')
                     }
                   >
@@ -165,7 +168,7 @@ export function Header() {
                     setMobileMoreOpen(false)
                     navigate(item.to)
                   }}
-                  className="flex cursor-pointer items-center gap-2 rounded-[8px] bg-white/5 px-2.5 py-2 text-left text-[11px] font-medium text-[#E2E8F0] transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex cursor-pointer items-center gap-2 rounded-[8px] bg-white/5 px-2.5 py-2 text-left text-[11px] font-medium text-border-subtle transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <SvgIcon name={item.icon} className="h-4 w-4 shrink-0" />
                   <span className="truncate">{item.label}</span>
@@ -175,8 +178,111 @@ export function Header() {
           </div>
         )}
 
-        {/* Desktop Navigation */}
-        <div className="no-scrollbar mx-auto hidden h-[103px] max-w-[1200px] items-center justify-between overflow-x-auto px-4 md:flex">
+        {/* Tablet Navigation (768px - 1279px): 10 items + dropdown arrow */}
+        <div className="mx-auto hidden h-[86px] max-w-[1200px] items-stretch px-4 md:flex xl:hidden">
+          <div className="grid flex-1 grid-cols-10">
+            {tabletPrimaryItems.map((item) => {
+              const iconName = `nav-${item.id}` as IconName
+              return (
+                <NavLink
+                  key={item.id}
+                  to={item.path}
+                  end={item.path === '/'}
+                  onClick={() => setMobileMoreOpen(false)}
+                  className={({ isActive }) =>
+                    [
+                      'flex h-full flex-col items-center justify-start gap-1 px-1 pt-2.5 text-center text-[11px] font-medium leading-[1.15] transition-colors',
+                      isActive
+                        ? 'bg-navy-750 text-white'
+                        : 'text-border-strong hover:bg-white/5 hover:text-white',
+                    ].join(' ')
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span
+                        className={[
+                          'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
+                          isActive
+                            ? 'bg-brand-yellow text-navy-950'
+                            : 'bg-white/8 text-border-strong',
+                        ].join(' ')}
+                      >
+                        <SvgIcon name={iconName} className="h-5 w-5" />
+                      </span>
+                      <span className="line-clamp-2">{item.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMoreOpen((prev) => !prev)}
+            aria-expanded={mobileMoreOpen}
+            aria-label="More navigation items"
+            className={[
+              'flex w-11 shrink-0 cursor-pointer items-center justify-center border-l border-white/10 text-border-strong transition-colors hover:bg-white/10 hover:text-white',
+              mobileMoreOpen ? 'bg-navy-750 text-brand-yellow' : '',
+            ].join(' ')}
+          >
+            <ChevronDown
+              className={[
+                'h-4 w-4 transition-transform duration-200',
+                mobileMoreOpen ? 'rotate-180' : '',
+              ].join(' ')}
+            />
+          </button>
+        </div>
+
+        {/* Tablet Dropdown Menu */}
+        {mobileMoreOpen && (
+          <div className="absolute inset-x-0 top-full z-50 hidden border-t border-white/10 bg-navy-850 p-4 shadow-xl md:block xl:hidden">
+            <div className="mx-auto grid max-w-[1200px] grid-cols-3 gap-2.5 lg:grid-cols-6">
+              {tabletOverflowItems.map((item) => {
+                const iconName = `nav-${item.id}` as IconName
+                return (
+                  <NavLink
+                    key={item.id}
+                    to={item.path}
+                    onClick={() => setMobileMoreOpen(false)}
+                    className={({ isActive }) =>
+                      [
+                        'flex items-center gap-2 rounded-[8px] px-3 py-2.5 text-xs font-medium transition-colors',
+                        isActive
+                          ? 'bg-brand-yellow font-semibold text-text-primary'
+                          : 'bg-white/5 text-border-subtle hover:bg-white/10 hover:text-white',
+                      ].join(' ')
+                    }
+                  >
+                    <SvgIcon name={iconName} className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </NavLink>
+                )
+              })}
+
+              {UTILITY_NAV.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setMobileMoreOpen(false)
+                    navigate(item.to)
+                  }}
+                  className="flex cursor-pointer items-center gap-2 rounded-[8px] bg-white/5 px-3 py-2.5 text-left text-xs font-medium text-border-subtle transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <SvgIcon name={item.icon} className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Desktop Navigation (>= 1280px) */}
+        <div className="no-scrollbar mx-auto hidden h-[103px] max-w-[1200px] items-center justify-between overflow-x-auto px-4 xl:flex">
           <div className="flex h-full items-center">
             {NAV_ITEMS.map((item) => {
               const iconName = `nav-${item.id}` as IconName
@@ -189,8 +295,8 @@ export function Header() {
                     [
                       'flex h-full w-[72px] shrink-0 flex-col items-center justify-start gap-1 px-1 pt-3 pb-3 text-center text-[11px] font-medium leading-[1.15] transition-colors',
                       isActive
-                        ? 'bg-[#2C3E8D] text-white'
-                        : 'text-[#CBD5E1] hover:bg-white/5 hover:text-white',
+                        ? 'bg-navy-750 text-white'
+                        : 'text-border-strong hover:bg-white/5 hover:text-white',
                     ].join(' ')
                   }
                 >
@@ -200,8 +306,8 @@ export function Header() {
                         className={[
                           'mb-1 flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full transition-colors',
                           isActive
-                            ? 'bg-[#F6C827] text-[#182256]'
-                            : 'bg-white/8 text-[#CBD5E1]',
+                            ? 'bg-brand-yellow text-navy-950'
+                            : 'bg-white/8 text-border-strong',
                         ].join(' ')}
                       >
                         <SvgIcon name={iconName} className="h-6 w-6" />
@@ -222,9 +328,9 @@ export function Header() {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.to)}
-                className="flex h-full w-[72px] shrink-0 cursor-pointer flex-col items-center justify-start gap-1 px-1 pt-2.5 text-center text-[11px] font-medium leading-[1.15] text-[#CBD5E1] transition-colors hover:bg-white/5 hover:text-white"
+                className="flex h-full w-[72px] shrink-0 cursor-pointer flex-col items-center justify-start gap-1 px-1 pt-2.5 text-center text-[11px] font-medium leading-[1.15] text-border-strong transition-colors hover:bg-white/5 hover:text-white"
               >
-                <span className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full bg-white/8 text-[#CBD5E1]">
+                <span className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full bg-white/8 text-border-strong">
                   <SvgIcon name={item.icon} className="h-6 w-6" />
                 </span>
                 <span className="line-clamp-2">{item.label}</span>

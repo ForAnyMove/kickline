@@ -1,20 +1,74 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --color-navy-950: #182256;
-    --color-navy-900: #1a265e;
-    --color-navy-800: #223276;
-    --color-navy-700: #2c3f92;
-    --color-brand-yellow: #f6c827;
-    --color-brand-yellow-hover: #eab915;
-    --color-surface-page: #f1f4f9;
-    --color-surface-card: #ffffff;
-    --color-border-subtle: #e2e8f0;
-    --color-text-primary: #0f172a;
-    --color-text-muted: #64748b;
-  }
+@theme {
+  /* Brand Navy Scale */
+  --color-navy-950: #1A205F;
+  --color-navy-900: #1a265e;
+  --color-navy-850: #1b2864;
+  --color-navy-800: #27318F;
+  --color-navy-750: #2c3e8d;
+  --color-navy-700: #314494;
+  --color-navy-600: #3e4e94;
+  --color-navy-500: #2d4092;
 
+  /* Brand Accents */
+  --color-brand-yellow: #FFC93C;
+  --color-brand-yellow-hover: #eab915;
+  --color-brand-gold: #ffc93c;
+  --color-brand-cyan: #03faef;
+  --color-brand-indigo: #a5b4fc;
+  --color-btn-login-border: #3b5bdb;
+
+  /* Game Tile & Banner Palette */
+  --color-tile-blue: #0742a8;
+  --color-tile-glow: rgba(26, 213, 255, 1);
+  --color-tile-glow-fade: rgba(26, 213, 255, 0);
+  --color-tile-overlay-start: rgba(3, 67, 168, 0);
+  --color-tile-overlay-end: rgba(39, 49, 143, 0.7);
+  --color-banner-deep: #162364;
+  --color-hero-start: #071a52;
+  --color-hero-mid: #0e318a;
+  --color-hero-end: #291c73;
+  --color-promo-start: #131f56;
+  --color-promo-mid: #243284;
+  --color-promo-end: #541c8b;
+  --color-app-start: #09153e;
+  --color-app-mid: #132563;
+  --color-app-end: #2b1b5e;
+
+  /* Surfaces & Borders */
+  --color-surface-page: #f1f4f9;
+  --color-surface-card: #ffffff;
+  --color-surface-subtle: #f4f6fa;
+  --color-surface-muted: #f8fafc;
+  --color-surface-soft: #fafbfd;
+  --color-surface-hover: #e9eef7;
+  --color-surface-active-tint: #eef2ff;
+  --color-surface-skeleton: #e2e8f0;
+  --color-border-subtle: #e2e8f0;
+  --color-border-divider: #eef2f6;
+  --color-border-strong: #cbd5e1;
+
+  /* Text Scale */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-body: #475569;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+  --color-text-on-navy: #cbd5e1;
+  --color-text-on-navy-bright: #e2e8f0;
+
+  /* Status Colors */
+  --color-status-live: #ef3b4a;
+  --color-status-danger: #dc2626;
+  --color-status-success: #16a34a;
+  --color-status-success-dark: #15803d;
+  --color-status-success-bg: #dcfce7;
+  --color-status-success-soft: #ecfdf5;
+  --color-status-success-text: #065f46;
+}
+
+@layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--color-surface-page);
@@ -26,6 +80,7 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -33,18 +88,14 @@
 
 /* Games card lighting & gradient overlay matching Figma spec */
 .game-tile-glow {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(26, 213, 255, 1) 0%,
-    rgba(26, 213, 255, 0) 72%
-  );
+  background: radial-gradient(circle at 50% 50%,
+      var(--color-tile-glow) 0%,
+      var(--color-tile-glow-fade) 72%);
 }
 
 .game-tile-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(3, 67, 168, 0) 0%,
-    rgba(3, 67, 168, 0) 50%,
-    rgba(39, 49, 143, 0.7) 100%
-  );
+  background: linear-gradient(180deg,
+      var(--color-tile-overlay-start) 0%,
+      var(--color-tile-overlay-start) 50%,
+      var(--color-tile-overlay-end) 100%);
 }

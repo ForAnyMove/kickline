@@ -14,16 +14,16 @@ export function BetslipDrawer() {
       onClick={closeDrawer}
     >
       <div
-        className="relative h-full w-full max-w-[380px] overflow-y-auto bg-[#F1F4F9] p-4 shadow-2xl"
+        className="relative h-full w-full max-w-[380px] overflow-y-auto bg-surface-page p-4 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-sm font-bold text-[#0F172A]">Your Betslip</span>
+          <span className="text-sm font-bold text-text-primary">Your Betslip</span>
           <button
             type="button"
             onClick={closeDrawer}
             aria-label="Close betslip"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white text-[#475569] shadow-2xs transition hover:text-[#0F172A]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white text-text-body shadow-2xs transition hover:text-text-primary"
           >
             <X className="h-4 w-4" />
           </button>
