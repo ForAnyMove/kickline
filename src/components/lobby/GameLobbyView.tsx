@@ -1,8 +1,9 @@
 import { ArrowLeft, ChevronRight, Search } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { SvgIcon } from '@/components/ui/SvgIcon'
+import { useAuthStore } from '@/store/authStore'
 import type { LobbyCategorySection, LobbyPageData } from '@/types/lobby'
 
 interface GameLobbyViewProps {
@@ -22,6 +23,9 @@ function LobbyCategoryRow({
 }) {
   const mobileScrollRef = useRef<HTMLDivElement>(null)
   const [activeDot, setActiveDot] = useState(0)
+  const navigate = useNavigate()
+  const user = useAuthStore((state) => state.user)
+  const openAuthModal = useAuthStore((state) => state.openAuthModal)
   const totalMobileSlides = games.length + 1 // header card + game cards
 
   const handleMobileScroll = () => {
@@ -85,6 +89,13 @@ function LobbyCategoryRow({
     <button
       key={game.id}
       type="button"
+      onClick={() => {
+        if (!user) {
+          openAuthModal('login')
+          return
+        }
+        navigate(`/games/${encodeURIComponent(game.id)}`, { state: { game } })
+      }}
       className={[
         `group relative flex shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] bg-gradient-to-br ${game.gradient} p-3 text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5`,
         isMobile
@@ -92,7 +103,16 @@ function LobbyCategoryRow({
           : 'h-[126px] w-[176px] lg:h-[137px] lg:w-[196px]',
       ].join(' ')}
     >
-      <div className="flex items-start justify-between">
+      {game.imageUrl && (
+        <img
+          src={game.imageUrl}
+          alt={game.title}
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      )}
+
+      <div className="relative z-10 flex items-start justify-between">
         {game.isNew ? (
           <span className="rounded-[4px] bg-status-live px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
             NEW
@@ -100,15 +120,6 @@ function LobbyCategoryRow({
         ) : (
           <span />
         )}
-        <span className="rounded-[4px] bg-black/30 px-1.5 py-0.5 text-[10px] font-medium text-white/80">
-          {game.provider}
-        </span>
-      </div>
-
-      <div>
-        <p className="text-[14px] font-extrabold leading-tight text-white drop-shadow-xs md:text-[15px]">
-          {game.title}
-        </p>
       </div>
     </button>
   )
@@ -181,6 +192,9 @@ export function GameLobbyView({
   backLabel,
 }: GameLobbyViewProps) {
   const { categoryId } = useParams<{ categoryId?: string }>()
+  const navigate = useNavigate()
+  const user = useAuthStore((state) => state.user)
+  const openAuthModal = useAuthStore((state) => state.openAuthModal)
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
     data.sections[0]?.id ?? ''
   )
@@ -320,9 +334,27 @@ export function GameLobbyView({
                 <button
                   key={game.id}
                   type="button"
+                  onClick={() => {
+                    if (!user) {
+                      openAuthModal('login')
+                      return
+                    }
+                    navigate(`/games/${encodeURIComponent(game.id)}`, {
+                      state: { game },
+                    })
+                  }}
                   className={`group relative flex h-[126px] cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] bg-gradient-to-br ${game.gradient} p-3 text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:h-[137px]`}
                 >
-                  <div className="flex items-start justify-between">
+                  {game.imageUrl && (
+                    <img
+                      src={game.imageUrl}
+                      alt={game.title}
+                      loading="lazy"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  )}
+
+                  <div className="relative z-10 flex items-start justify-between">
                     {game.isNew ? (
                       <span className="rounded-[4px] bg-status-live px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
                         NEW
@@ -330,15 +362,6 @@ export function GameLobbyView({
                     ) : (
                       <span />
                     )}
-                    <span className="rounded-[4px] bg-black/30 px-1.5 py-0.5 text-[10px] font-medium text-white/80">
-                      {game.provider}
-                    </span>
-                  </div>
-
-                  <div>
-                    <p className="text-[14px] font-extrabold leading-tight text-white drop-shadow-xs md:text-[15px]">
-                      {game.title}
-                    </p>
                   </div>
                 </button>
               ))}

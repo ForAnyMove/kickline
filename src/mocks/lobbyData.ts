@@ -2,7 +2,21 @@ import { ASSETS } from '@/assets/images'
 import { MOCK_HOME_DATA } from '@/mocks/homeData'
 import type { LobbyGameCard, LobbyPageData } from '@/types/lobby'
 
-const SAMPLE_GAMES: LobbyGameCard[] = [
+const GAME_IMAGES = import.meta.glob<string>('../../docs/games/*.avif', {
+  eager: true,
+  import: 'default',
+})
+
+function getGameImage(filePrefix: string, index: number): string | undefined {
+  const n = index + 1
+  const exactKey =
+    filePrefix === 'jackpot-game'
+      ? `../../docs/games/jackpot-game-20 (${n}).avif`
+      : `../../docs/games/${filePrefix}-${n}.avif`
+  return GAME_IMAGES[exactKey]
+}
+
+const SAMPLE_GAMES: Omit<LobbyGameCard, 'imageUrl'>[] = [
   {
     id: 'g-anubis',
     title: 'Hand of Anubis',
@@ -39,12 +53,41 @@ const SAMPLE_GAMES: LobbyGameCard[] = [
     provider: 'Spribe',
     gradient: 'from-rose-900 via-rose-600 to-rose-950',
   },
+  {
+    id: 'g-bonanza',
+    title: 'Sweet Bonanza',
+    provider: 'Pragmatic',
+    gradient: 'from-pink-900 via-pink-600 to-rose-950',
+  },
+  {
+    id: 'g-bass',
+    title: 'Big Bass Splash',
+    provider: 'Pragmatic',
+    gradient: 'from-cyan-900 via-cyan-600 to-blue-950',
+  },
+  {
+    id: 'g-book',
+    title: 'Book of Dead',
+    provider: "Play'n GO",
+    gradient: 'from-amber-900 via-amber-600 to-stone-950',
+  },
+  {
+    id: 'g-sugar',
+    title: 'Sugar Rush',
+    provider: 'Pragmatic',
+    gradient: 'from-fuchsia-900 via-fuchsia-600 to-purple-950',
+  },
 ]
 
-function makeGames(prefix: string, markNew = false): LobbyGameCard[] {
+function makeGames(
+  prefix: string,
+  imagePrefix: string,
+  markNew = false
+): LobbyGameCard[] {
   return SAMPLE_GAMES.map((g, idx) => ({
     ...g,
     id: `${prefix}-${g.id}-${idx}`,
+    imageUrl: getGameImage(imagePrefix, idx),
     isNew: markNew,
   }))
 }
@@ -67,7 +110,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Slot Games',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.slots,
-      games: makeGames('casino-slot'),
+      games: makeGames('casino-slot', 'slot-game'),
       icon: 'nav-slots',
     },
     {
@@ -76,7 +119,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'New Games',
       countLabel: '100+ games',
       imageUrl: ASSETS.games.newGames,
-      games: makeGames('casino-new', true),
+      games: makeGames('casino-new', 'new-game', true),
       icon: 'section-spark',
     },
     {
@@ -85,7 +128,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Crash Games',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.crash,
-      games: makeGames('casino-crash'),
+      games: makeGames('casino-crash', 'crash-game'),
       icon: 'nav-crash',
     },
     {
@@ -94,7 +137,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Jackpots',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.jackpots,
-      games: makeGames('casino-jackpots'),
+      games: makeGames('casino-jackpots', 'jackpot-game'),
       icon: 'section-jackpots',
     },
     {
@@ -103,7 +146,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Exclusives',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.exclusives,
-      games: makeGames('casino-exclusives'),
+      games: makeGames('casino-exclusives', 'exclusive-game'),
       icon: 'section-exclusives',
     },
     {
@@ -112,7 +155,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Drops & wins',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.dropsWins,
-      games: makeGames('casino-drops'),
+      games: makeGames('casino-drops', 'drop-game'),
       icon: 'section-drop',
     },
     {
@@ -121,7 +164,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Live casino',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.liveCasino,
-      games: makeGames('casino-live'),
+      games: makeGames('casino-live', 'live-game'),
       icon: 'nav-live-casino',
     },
     {
@@ -130,7 +173,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Tables',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.tables,
-      games: makeGames('casino-tables'),
+      games: makeGames('casino-tables', 'table-game'),
       icon: 'nav-casino',
     },
     {
@@ -139,7 +182,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Instant Games',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.instant,
-      games: makeGames('casino-instant'),
+      games: makeGames('casino-instant', 'instant-game'),
       icon: 'nav-quick-games',
     },
     {
@@ -148,7 +191,7 @@ export const MOCK_CASINO_DATA: LobbyPageData = {
       headerTitle: 'Lite Games',
       countLabel: '1,800+ games',
       imageUrl: ASSETS.games.lite,
-      games: makeGames('casino-lite'),
+      games: makeGames('casino-lite', 'lite-game'),
       icon: 'section-lite',
     },
   ],
@@ -169,7 +212,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Popular',
       countLabel: '120+ events',
       imageUrl: ASSETS.virtuals.popular,
-      games: makeGames('virt-popular'),
+      games: makeGames('virt-popular', 'slot-game'),
       icon: 'section-popular',
     },
     {
@@ -178,7 +221,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Basketball',
       countLabel: '40+ leagues',
       imageUrl: ASSETS.virtuals.basketball,
-      games: makeGames('virt-basketball', true),
+      games: makeGames('virt-basketball', 'new-game', true),
       icon: 'sport-basketball',
     },
     {
@@ -187,7 +230,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Golf',
       countLabel: '25+ tours',
       imageUrl: ASSETS.virtuals.golf,
-      games: makeGames('virt-golf'),
+      games: makeGames('virt-golf', 'crash-game'),
       icon: 'sport-golf',
     },
     {
@@ -196,7 +239,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Instant Virtuals',
       countLabel: '80+ games',
       imageUrl: ASSETS.virtuals.instantVirtuals,
-      games: makeGames('virt-instant'),
+      games: makeGames('virt-instant', 'jackpot-game'),
       icon: 'nav-quick-games',
     },
     {
@@ -205,7 +248,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Motor Racing',
       countLabel: '30+ tracks',
       imageUrl: ASSETS.virtuals.motorRacing,
-      games: makeGames('virt-motor'),
+      games: makeGames('virt-motor', 'exclusive-game'),
       icon: 'sport-motor-racing',
     },
     {
@@ -214,7 +257,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Racing',
       countLabel: '50+ races',
       imageUrl: ASSETS.virtuals.racing,
-      games: makeGames('virt-racing'),
+      games: makeGames('virt-racing', 'drop-game'),
       icon: 'sport-racing',
     },
     {
@@ -223,7 +266,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Scheduled',
       countLabel: '24/7 events',
       imageUrl: ASSETS.virtuals.sheduling,
-      games: makeGames('virt-scheduled'),
+      games: makeGames('virt-scheduled', 'live-game'),
       icon: 'scheduled',
     },
     {
@@ -232,7 +275,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Soccer',
       countLabel: '100+ leagues',
       imageUrl: ASSETS.virtuals.soccer,
-      games: makeGames('virt-soccer'),
+      games: makeGames('virt-soccer', 'table-game'),
       icon: 'nav-sport',
     },
     {
@@ -241,7 +284,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Tennis',
       countLabel: '35+ courts',
       imageUrl: ASSETS.virtuals.tennis,
-      games: makeGames('virt-tennis'),
+      games: makeGames('virt-tennis', 'instant-game'),
       icon: 'sport-tennis',
     },
     {
@@ -250,7 +293,7 @@ export const MOCK_VIRTUALS_DATA: LobbyPageData = {
       headerTitle: 'Virtual-lite',
       countLabel: '60+ games',
       imageUrl: ASSETS.virtuals.lite,
-      games: makeGames('virt-lite'),
+      games: makeGames('virt-lite', 'lite-game'),
       icon: 'section-lite',
     },
   ],

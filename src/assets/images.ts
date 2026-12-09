@@ -102,3 +102,67 @@ export const ASSETS = {
   appBanner: appBannerBg,
   streamTable,
 } as const
+
+const GAME_IMAGE_GLOB = import.meta.glob('../../docs/games/*.avif', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>
+
+const GAME_IMAGES_BY_KEY: Record<string, string> = Object.fromEntries(
+  Object.entries(GAME_IMAGE_GLOB).map(([path, url]) => {
+    const filename = path.split('/').pop()?.replace(/\.avif$/i, '') ?? path
+    return [filename, url]
+  })
+)
+
+export function resolveImageUrl(key?: string | null): string | undefined {
+  if (!key) return undefined
+  if (
+    key.startsWith('http://') ||
+    key.startsWith('https://') ||
+    key.startsWith('/') ||
+    key.startsWith('data:')
+  ) {
+    return key
+  }
+
+  if (key in GAME_IMAGES_BY_KEY) {
+    return GAME_IMAGES_BY_KEY[key]
+  }
+
+  const normalizedGameKey = key.replace(/:/g, '-')
+  if (normalizedGameKey in GAME_IMAGES_BY_KEY) {
+    return GAME_IMAGES_BY_KEY[normalizedGameKey]
+  }
+
+  const jackpotMatch = normalizedGameKey.match(/^jackpot-game-(\d+)$/)
+  if (jackpotMatch) {
+    const mapped = `jackpot-game-20 (${jackpotMatch[1]})`
+    if (mapped in GAME_IMAGES_BY_KEY) {
+      return GAME_IMAGES_BY_KEY[mapped]
+    }
+  }
+
+  const instantVirtualsMatch = normalizedGameKey.match(
+    /^instant-virtuals?(?:-game)?-(\d+)$/
+  )
+  if (instantVirtualsMatch) {
+    const mapped = `instant-game-${instantVirtualsMatch[1]}`
+    if (mapped in GAME_IMAGES_BY_KEY) {
+      return GAME_IMAGES_BY_KEY[mapped]
+    }
+  }
+
+  const parts = key.split('.')
+  let current: unknown = ASSETS
+  for (const part of parts) {
+    if (current && typeof current === 'object' && part in current) {
+      current = (current as Record<string, unknown>)[part]
+    } else {
+      current = undefined
+      break
+    }
+  }
+
+  return typeof current === 'string' ? current : undefined
+}

@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { X } from 'lucide-react'
 import { useState } from 'react'
 import { homeService } from '@/services/homeService'
+import { useAuthStore } from '@/store/authStore'
 import { useBetslipStore } from '@/store/betslipStore'
 
 export function BetSlip() {
@@ -20,6 +21,7 @@ export function BetSlip() {
     onSuccess: (result) => {
       setLastTicketId(result.ticketId)
       clearPicks()
+      void useAuthStore.getState().fetchMe()
     },
   })
 

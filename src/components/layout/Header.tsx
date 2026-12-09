@@ -1,9 +1,11 @@
-import { ChevronDown } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronDown, LogOut } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import type { IconName } from '@/assets/icons'
+import { AuthModal } from '@/components/auth/AuthModal'
 import { SvgIcon } from '@/components/ui/SvgIcon'
 import { NAV_ITEMS } from '@/mocks/homeData'
+import { useAuthStore } from '@/store/authStore'
 import { useBetslipStore } from '@/store/betslipStore'
 
 const UTILITY_NAV: { id: string; label: string; icon: IconName; to: string }[] = [
@@ -18,8 +20,24 @@ const TABLET_PRIMARY_COUNT = 10
 export function Header() {
   const picksCount = useBetslipStore((state) => state.picks.length)
   const openDrawer = useBetslipStore((state) => state.openDrawer)
+  const {
+    user,
+    accessToken,
+    logout,
+    fetchMe,
+    authModalOpen,
+    authModalMode,
+    openAuthModal,
+    closeAuthModal,
+  } = useAuthStore()
   const navigate = useNavigate()
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+
+  useEffect(() => {
+    if (accessToken) {
+      void fetchMe()
+    }
+  }, [accessToken, fetchMe])
 
   const mobilePrimaryItems = NAV_ITEMS.slice(0, MOBILE_PRIMARY_COUNT)
   const mobileOverflowItems = NAV_ITEMS.slice(MOBILE_PRIMARY_COUNT)
@@ -53,21 +71,53 @@ export function Header() {
               </span>
             </button>
 
-            <button
-              type="button"
-              className="h-9 cursor-pointer rounded-[6px] border border-navy-600 bg-navy-800/60 px-4 text-[13px] font-medium text-white transition hover:bg-navy-500"
-            >
-              Log in
-            </button>
-            <button
-              type="button"
-              className="h-9 cursor-pointer rounded-[6px] bg-brand-yellow px-4 text-[13px] font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
-            >
-              Register
-            </button>
+            {user ? (
+              <div className="flex items-center gap-2">
+                <div className="hidden items-center gap-2 rounded-[6px] border border-navy-600 bg-navy-800/60 px-3 py-1.5 text-[12px] text-white sm:flex">
+                  <span className="max-w-[140px] truncate text-text-secondary">
+                    {user.email}
+                  </span>
+                  <span className="font-bold text-brand-yellow">
+                    {(user.balance ?? 0).toLocaleString('en-US')} KLC
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={logout}
+                  title="Log out"
+                  className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[6px] border border-navy-600 bg-navy-800/60 px-3 text-[13px] font-medium text-white transition hover:bg-navy-500"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span className="hidden sm:inline">Log out</span>
+                </button>
+              </div>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('login')}
+                  className="h-9 cursor-pointer rounded-[6px] border border-navy-600 bg-navy-800/60 px-4 text-[13px] font-medium text-white transition hover:bg-navy-500"
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('register')}
+                  className="h-9 cursor-pointer rounded-[6px] bg-brand-yellow px-4 text-[13px] font-semibold text-text-primary transition hover:bg-brand-yellow-hover"
+                >
+                  Register
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
+
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authModalMode}
+        onClose={closeAuthModal}
+      />
 
       {/* Category Navigation Bar */}
       <nav

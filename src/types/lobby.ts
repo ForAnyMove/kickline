@@ -12,6 +12,7 @@ export interface LobbyGameCard {
   title: string
   provider: string
   gradient: string
+  imageUrl?: string
   isNew?: boolean
 }
 

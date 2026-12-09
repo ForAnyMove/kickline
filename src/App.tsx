@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { NAV_ITEMS } from '@/mocks/homeData'
 import { CasinoPage } from '@/pages/CasinoPage'
+import { GamePlayPage } from '@/pages/GamePlayPage'
 import { HomePage } from '@/pages/HomePage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { PromotionsPage } from '@/pages/PromotionsPage'
@@ -30,6 +31,7 @@ export function App() {
             <Route path="/casino/:categoryId" element={<CasinoPage />} />
             <Route path="/virtuals" element={<VirtualsPage />} />
             <Route path="/virtuals/:categoryId" element={<VirtualsPage />} />
+            <Route path="/games/:gameId" element={<GamePlayPage />} />
             <Route path="/promotions" element={<PromotionsPage />} />
             {NAV_ITEMS.filter(
               (item) =>
