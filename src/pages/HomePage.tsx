@@ -11,6 +11,8 @@ export function HomePage() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['home-data'],
     queryFn: () => homeService.getHomeData(),
+    refetchInterval: (query) =>
+      query.state.data?.syncMeta?.frontendPollMs || false,
   })
 
   if (isLoading) {

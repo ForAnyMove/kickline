@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { useBetslipStore } from '@/store/betslipStore'
 import type { RecommendedBetCard } from '@/types/sport'
@@ -9,8 +9,17 @@ interface SportRecommendedBetsProps {
 
 export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
   const [isOpen, setIsOpen] = useState(true)
+  const [copiedCode, setCopiedCode] = useState<string | null>(null)
   const addMultiplePicks = useBetslipStore((state) => state.addMultiplePicks)
   const openDrawer = useBetslipStore((state) => state.openDrawer)
+
+  const handleCopyCode = (code: string) => {
+    void navigator.clipboard?.writeText(code)
+    setCopiedCode(code)
+    setTimeout(() => {
+      setCopiedCode((prev) => (prev === code ? null : prev))
+    }, 1800)
+  }
 
   const handleAddToBetslip = (bet: RecommendedBetCard) => {
     addMultiplePicks(
@@ -91,9 +100,22 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
 
               {/* Footer: Code + Add button */}
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
-                <span className="text-[11px] font-medium text-text-muted">
-                  Code: <strong className="text-text-primary">{bet.code}</strong>
-                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyCode(bet.code)}
+                  title="Copy booking code"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-text-muted transition hover:text-text-primary"
+                >
+                  <span>
+                    Code:{' '}
+                    <strong className="text-text-primary">{bet.code}</strong>
+                  </span>
+                  {copiedCode === bet.code ? (
+                    <Check className="h-3 w-3 text-status-success" />
+                  ) : (
+                    <Copy className="h-3 w-3 text-text-subtle" />
+                  )}
+                </button>
                 <button
                   type="button"
                   onClick={() => handleAddToBetslip(bet)}

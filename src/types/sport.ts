@@ -1,5 +1,18 @@
 import type { IconName } from '@/assets/icons'
-import type { OddMarketOutcome } from './casino'
+import type { OddMarketOutcome, OddsPlanTier, OddsSyncMeta } from './casino'
+
+export type SportMarketType = '1X2' | 'Total Goals' | 'Double Chance'
+
+export interface OddsTierPresetItem {
+  tier: OddsPlanTier
+  label: string
+  priceLabel: string
+  monthlyCredits: number
+  prematchIntervalMinutes: number
+  liveIntervalSeconds: number
+  maxLeaguesTotal: number
+  frontendPollMs: number
+}
 
 export interface SportPromoCard {
   id: string
@@ -45,6 +58,7 @@ export interface TopLeagueChip {
   id: string
   name: string
   country: string
+  sportId?: string
 }
 
 export interface SportMatchRow {
@@ -53,11 +67,22 @@ export interface SportMatchRow {
   awayTeam: string
   isLive: boolean
   scoreOrTime: string
+  commenceTime?: string
   odds: {
     '1': number
-    X: number
+    X: number | null
     '2': number
   }
+  doubleChance?: {
+    '1X': number
+    '12': number
+    X2: number
+  } | null
+  totals?: {
+    line: number
+    over: number
+    under: number
+  } | null
   moreMarketsCount: number
   status: 'live' | 'highlights' | 'upcoming' | 'outrights'
 }
@@ -85,4 +110,6 @@ export interface SportPageData {
   topLeagues: TopLeagueChip[]
   leagues: SportLeagueGroup[]
   recentWinners: BigWinnerItem[]
+  syncMeta?: OddsSyncMeta
+  tierPresets?: OddsTierPresetItem[]
 }

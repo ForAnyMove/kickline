@@ -4,6 +4,7 @@ import { useBetslipStore } from '@/store/betslipStore'
 
 export function BetslipDrawer() {
   const isDrawerOpen = useBetslipStore((state) => state.isDrawerOpen)
+  const activeTab = useBetslipStore((state) => state.activeTab)
   const closeDrawer = useBetslipStore((state) => state.closeDrawer)
 
   if (!isDrawerOpen) return null
@@ -18,7 +19,9 @@ export function BetslipDrawer() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-sm font-bold text-text-primary">Your Betslip</span>
+          <span className="text-sm font-bold text-text-primary">
+            {activeTab === 'my-bets' ? 'My Bets' : 'Your Betslip'}
+          </span>
           <button
             type="button"
             onClick={closeDrawer}

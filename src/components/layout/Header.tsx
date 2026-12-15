@@ -61,7 +61,7 @@ export function Header() {
             {/* Betslip Pill */}
             <button
               type="button"
-              onClick={openDrawer}
+              onClick={() => openDrawer('slip')}
               className="flex h-9 cursor-pointer items-center gap-2 rounded-[6px] bg-white/15 px-3 text-[13px] font-medium text-white transition hover:bg-white/20"
             >
               <SvgIcon name="betslip" className="h-[18px] w-[18px] text-white" />
@@ -73,12 +73,12 @@ export function Header() {
 
             {user ? (
               <div className="flex items-center gap-2">
-                <div className="hidden items-center gap-2 rounded-[6px] border border-navy-600 bg-navy-800/60 px-3 py-1.5 text-[12px] text-white sm:flex">
-                  <span className="max-w-[140px] truncate text-text-secondary">
+                <div className="flex items-center gap-2 rounded-[6px] border border-navy-600 bg-navy-800/60 px-2.5 py-1.5 text-[12px] text-white sm:px-3">
+                  <span className="hidden max-w-[140px] truncate text-text-secondary md:inline">
                     {user.email}
                   </span>
                   <span className="font-bold text-brand-yellow">
-                    {(user.balance ?? 0).toLocaleString('en-US')} KLC
+                    ₦{(user.balance ?? 0).toLocaleString('en-US')}
                   </span>
                 </div>
                 <button

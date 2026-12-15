@@ -27,6 +27,7 @@ export function App() {
           <Route element={<MainLayout />}>
             <Route index element={<HomePage />} />
             <Route path="/sport" element={<SportPage />} />
+            <Route path="/live" element={<SportPage />} />
             <Route path="/casino" element={<CasinoPage />} />
             <Route path="/casino/:categoryId" element={<CasinoPage />} />
             <Route path="/virtuals" element={<VirtualsPage />} />
@@ -37,6 +38,7 @@ export function App() {
               (item) =>
                 item.path !== '/' &&
                 item.path !== '/sport' &&
+                item.path !== '/live' &&
                 item.path !== '/casino' &&
                 item.path !== '/virtuals' &&
                 item.path !== '/promotions'

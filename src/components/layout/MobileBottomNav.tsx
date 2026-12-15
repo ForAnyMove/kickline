@@ -38,7 +38,7 @@ export function MobileBottomNav() {
       {/* Center Yellow My Bets / Betslip Button: rounded top only, flush bottom, protrudes above */}
       <button
         type="button"
-        onClick={openDrawer}
+        onClick={() => openDrawer(picksCount > 0 ? 'slip' : 'my-bets')}
         className="relative -mb-1.5 flex h-[55px] w-[96px] cursor-pointer flex-col items-center justify-end gap-1 rounded-t-[10px] rounded-b-none bg-brand-yellow pb-1.5 text-[11px] font-bold leading-none text-text-primary shadow-md"
       >
         <SvgIcon name="betslip" className="h-[22px] w-[22px]" />

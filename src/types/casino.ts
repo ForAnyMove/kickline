@@ -31,7 +31,34 @@ export interface HeroOffer {
   gradientClass?: string
 }
 
-export type OddMarketOutcome = '1' | 'X' | '2'
+export type OddMarketOutcome =
+  | '1'
+  | 'X'
+  | '2'
+  | '1X'
+  | '12'
+  | 'X2'
+  | 'Over'
+  | 'Under'
+
+export type OddsPlanTier = 'free' | '20k' | '100k' | '5m' | '15m'
+
+export interface OddsSyncMeta {
+  hasApiKey: boolean
+  planTier: OddsPlanTier
+  planLabel: string
+  priceLabel: string
+  prematchIntervalMinutes: number
+  liveIntervalSeconds: number
+  frontendPollMs: number
+  lastSyncedAt: string | null
+  lastLiveSyncAt: string | null
+  creditsRemaining: number | null
+  syncedLeaguesCount: number
+  syncedMatchesCount: number
+  isSyncing: boolean
+  lastError: string | null
+}
 
 export interface OddOption {
   outcome: OddMarketOutcome
@@ -82,6 +109,7 @@ export interface HomePageData {
   promotions: PromotionItem[]
   appBanner: AppDownloadBanner
   paymentMethods: string[]
+  syncMeta?: OddsSyncMeta
 }
 
 export interface BetPick {
@@ -89,6 +117,7 @@ export interface BetPick {
   matchLabel: string
   outcome: OddMarketOutcome
   odds: number
+  totalLine?: number
 }
 
 export interface PlaceBetPayload {
@@ -102,4 +131,27 @@ export interface PlaceBetResult {
   stake: number
   possibleWin: number
   placedAt: string
+}
+
+export type BetSettlementStatus = 'pending' | 'won' | 'lost' | 'void'
+
+export interface UserBetTicketPick {
+  id: string
+  matchId: string
+  matchLabel: string
+  outcome: OddMarketOutcome
+  totalLine?: number
+  odds: number
+}
+
+export interface UserBetTicket {
+  id: string
+  ticketId: string
+  totalOdds: number
+  stake: number
+  possibleWin: number
+  status: BetSettlementStatus
+  settledAt?: string | null
+  createdAt: string
+  picks: UserBetTicketPick[]
 }
