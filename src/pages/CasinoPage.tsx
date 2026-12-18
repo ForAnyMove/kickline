@@ -1,8 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { GameLobbyView } from '@/components/lobby/GameLobbyView'
+import { CASINO_CATEGORY_PATH_BY_ID } from '@/mocks/homeData'
 import { lobbyService } from '@/services/lobbyService'
 
-export function CasinoPage() {
+interface CasinoPageProps {
+  categoryId?: string
+}
+
+export function CasinoPage({ categoryId }: CasinoPageProps) {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['casino-data'],
     queryFn: () => lobbyService.getCasinoData(),
@@ -27,5 +32,15 @@ export function CasinoPage() {
     )
   }
 
-  return <GameLobbyView data={data} basePath="/casino" backLabel="All Casino" />
+  return (
+    <GameLobbyView
+      data={data}
+      basePath="/casino"
+      backLabel="All Casino"
+      forcedCategoryId={categoryId}
+      resolveCategoryPath={(id) =>
+        CASINO_CATEGORY_PATH_BY_ID[id] ?? `/casino/${id}`
+      }
+    />
+  )
 }

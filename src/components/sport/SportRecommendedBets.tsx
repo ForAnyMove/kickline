@@ -36,7 +36,7 @@ export function SportRecommendedBets({ bets }: SportRecommendedBetsProps) {
   return (
     <section
       id="recommended"
-      className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
+      className="scroll-mt-[175px] overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
     >
       <button
         type="button"

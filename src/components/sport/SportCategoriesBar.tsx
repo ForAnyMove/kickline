@@ -16,7 +16,7 @@ export function SportCategoriesBar({
     <section
       id="categories"
       aria-label="Sports categories"
-      className="no-scrollbar flex items-stretch gap-2 overflow-x-auto py-1"
+      className="no-scrollbar flex scroll-mt-[175px] items-stretch gap-2 overflow-x-auto py-1"
     >
       {categories.map((cat) => {
         const isSelected = cat.id === selectedId

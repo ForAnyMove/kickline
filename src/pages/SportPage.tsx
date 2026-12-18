@@ -28,7 +28,6 @@ const PLAN_OPTIONS: { tier: OddsPlanTier; shortLabel: string }[] = [
 
 export function SportPage() {
   const location = useLocation()
-  const isLiveRoute = location.pathname === '/live'
   const queryClient = useQueryClient()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['sport-data'],
@@ -37,14 +36,10 @@ export function SportPage() {
       query.state.data?.syncMeta?.frontendPollMs || false,
   })
 
-  const [selectedSport, setSelectedSport] = useState<string>(
-    isLiveRoute ? 'all' : 'soccer'
-  )
+  const [selectedSport, setSelectedSport] = useState<string>('soccer')
   const [selectedLeagueId, setSelectedLeagueId] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeTab, setActiveTab] = useState<MatchFilterTab>(
-    isLiveRoute ? 'live' : 'highlights'
-  )
+  const [activeTab, setActiveTab] = useState<MatchFilterTab>('highlights')
   const [activeMarket, setActiveMarket] = useState<SportMarketType>('1X2')
   const [sortLiveFirst, setSortLiveFirst] = useState(true)
   const [openedMatch, setOpenedMatch] = useState<{
@@ -53,25 +48,23 @@ export function SportPage() {
   } | null>(null)
 
   useEffect(() => {
-    if (isLiveRoute) {
-      setActiveTab('live')
-      setSelectedSport('all')
-      setSelectedLeagueId('all')
-    } else {
-      setActiveTab('highlights')
-      setSelectedSport('soccer')
-    }
-  }, [isLiveRoute])
-
-  useEffect(() => {
-    if (!data || !location.hash) return
-    const targetId = location.hash.replace('#', '')
+    if (!data) return
+    const navState = location.state as { scrollTo?: string; ts?: number } | null
+    const targetId = navState?.scrollTo || location.hash.replace('#', '')
     if (!targetId) return
     const timer = setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
+      const el = document.getElementById(targetId)
+      if (!el) return
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (targetId === 'search') {
+        const input = el.querySelector('input')
+        if (input instanceof HTMLInputElement) {
+          input.focus({ preventScroll: true })
+        }
+      }
     }, 60)
     return () => clearTimeout(timer)
-  }, [data, location.hash])
+  }, [data, location.hash, location.state])
 
   const syncNowMutation = useMutation({
     mutationFn: () => sportService.syncOddsNow(),
@@ -311,7 +304,7 @@ export function SportPage() {
           {/* Top Leagues */}
           <section
             id="top-leagues"
-            className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
+            className="scroll-mt-[175px] overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
           >
             <div className="flex h-[42px] items-center bg-navy-800 px-4">
               <h2 className="text-[14px] font-semibold text-white">
@@ -355,7 +348,7 @@ export function SportPage() {
           </section>
 
           {/* Search + Tabs + Market Pills */}
-          <section id="search" className="space-y-3">
+          <section id="search" className="scroll-mt-[175px] space-y-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-subtle" />
               <input
@@ -465,7 +458,7 @@ export function SportPage() {
           </section>
 
           {/* Matches List by League */}
-          <section id="matches" className="space-y-4">
+          <section id="matches" className="scroll-mt-[175px] space-y-4">
             {filteredLeagues.length === 0 ? (
               <div className="space-y-3 rounded-[10px] border border-border-subtle bg-white p-8 text-center">
                 <p className="text-sm text-text-muted">
@@ -511,7 +504,7 @@ export function SportPage() {
           {/* Recent Big Winners */}
           <section
             id="winners"
-            className="overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
+            className="scroll-mt-[175px] overflow-hidden rounded-[10px] border border-border-subtle bg-white shadow-2xs"
           >
             <div className="flex h-[44px] items-center justify-between bg-navy-800 px-4">
               <h2 className="text-[14px] font-semibold text-white">

@@ -99,3 +99,21 @@
       var(--color-tile-overlay-start) 50%,
       var(--color-tile-overlay-end) 100%);
 }
+
+@keyframes winners-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-winners-marquee {
+  animation: winners-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-winners-marquee:hover {
+  animation-play-state: paused;
+}

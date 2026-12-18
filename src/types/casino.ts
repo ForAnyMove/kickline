@@ -1,22 +1,28 @@
+import type { IconName } from '@/assets/icons'
+
 export type NavRouteId =
   | 'home'
   | 'sport'
   | 'live'
-  | 'aviator'
   | 'casino'
-  | 'crash'
-  | 'quick-games'
-  | 'live-casino'
   | 'slots'
-  | 'lucky-numbers'
-  | 'esports'
-  | 'virtuals'
+  | 'new'
+  | 'crash'
+  | 'jackpots'
+  | 'exclusives'
+  | 'drops-wins'
+  | 'live-casino'
+  | 'tables'
+  | 'instant-games'
+  | 'lite-games'
   | 'promotions'
 
 export interface NavItem {
   id: NavRouteId
   label: string
   path: string
+  icon: IconName
+  casinoCategoryId?: string
 }
 
 export interface HeroOffer {

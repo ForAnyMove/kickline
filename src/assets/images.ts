@@ -103,14 +103,21 @@ export const ASSETS = {
   streamTable,
 } as const
 
-const GAME_IMAGE_GLOB = import.meta.glob('../../docs/games/*.avif', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>
+const GAME_IMAGE_GLOB = import.meta.glob(
+  '../../docs/games/*.{avif,webp,png,jpg,jpeg}',
+  {
+    eager: true,
+    import: 'default',
+  }
+) as Record<string, string>
 
 const GAME_IMAGES_BY_KEY: Record<string, string> = Object.fromEntries(
   Object.entries(GAME_IMAGE_GLOB).map(([path, url]) => {
-    const filename = path.split('/').pop()?.replace(/\.avif$/i, '') ?? path
+    const filename =
+      path
+        .split('/')
+        .pop()
+        ?.replace(/\.(avif|webp|png|jpe?g)$/i, '') ?? path
     return [filename, url]
   })
 )

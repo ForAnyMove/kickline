@@ -1,25 +1,37 @@
 import { ArrowLeft, ChevronRight, Search } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { SvgIcon } from '@/components/ui/SvgIcon'
 import { useAuthStore } from '@/store/authStore'
 import type { LobbyCategorySection, LobbyPageData } from '@/types/lobby'
 
+const ROW_MAX_GAMES = 15
+const GRID_ROWS_STEP = 4
+
+function getGridColumnsForWidth(width: number): number {
+  if (width >= 1024) return 5
+  if (width >= 768) return 4
+  if (width >= 640) return 3
+  return 2
+}
+
 interface GameLobbyViewProps {
   data: LobbyPageData
   basePath: '/casino' | '/virtuals'
   backLabel: string
+  forcedCategoryId?: string
+  resolveCategoryPath?: (sectionId: string) => string
 }
 
 function LobbyCategoryRow({
   section,
   games,
-  basePath,
+  categoryPath,
 }: {
   section: LobbyCategorySection
   games: LobbyCategorySection['games']
-  basePath: '/casino' | '/virtuals'
+  categoryPath: string
 }) {
   const mobileScrollRef = useRef<HTMLDivElement>(null)
   const [activeDot, setActiveDot] = useState(0)
@@ -53,7 +65,7 @@ function LobbyCategoryRow({
 
   const headerCard = (isMobile: boolean) => (
     <Link
-      to={`${basePath}/${section.id}`}
+      to={categoryPath}
       className={[
         'group relative block shrink-0 overflow-visible rounded-[10px] bg-tile-blue shadow-xs',
         isMobile
@@ -132,7 +144,7 @@ function LobbyCategoryRow({
           {section.title}
         </h2>
         <Link
-          to={`${basePath}/${section.id}`}
+          to={categoryPath}
           className="flex items-center gap-0.5 text-xs font-semibold text-text-body hover:text-text-primary"
         >
           <span>View all</span>
@@ -190,8 +202,13 @@ export function GameLobbyView({
   data,
   basePath,
   backLabel,
+  forcedCategoryId,
+  resolveCategoryPath,
 }: GameLobbyViewProps) {
-  const { categoryId } = useParams<{ categoryId?: string }>()
+  const { categoryId: paramCategoryId } = useParams<{ categoryId?: string }>()
+  const categoryId = forcedCategoryId ?? paramCategoryId
+  const getCategoryPath = (id: string) =>
+    resolveCategoryPath ? resolveCategoryPath(id) : `${basePath}/${id}`
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const openAuthModal = useAuthStore((state) => state.openAuthModal)
@@ -201,6 +218,22 @@ export function GameLobbyView({
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showMoreSeo, setShowMoreSeo] = useState(false)
+  const [visibleRows, setVisibleRows] = useState(GRID_ROWS_STEP)
+  const [gridCols, setGridCols] = useState(() =>
+    typeof window !== 'undefined' ? getGridColumnsForWidth(window.innerWidth) : 5
+  )
+
+  useEffect(() => {
+    setVisibleRows(GRID_ROWS_STEP)
+  }, [categoryId])
+
+  useEffect(() => {
+    const handleResize = () => {
+      setGridCols(getGridColumnsForWidth(window.innerWidth))
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   const selectedSection = categoryId
     ? data.sections.find((s) => s.id === categoryId)
@@ -213,6 +246,20 @@ export function GameLobbyView({
       block: 'start',
     })
   }
+
+  const winnerGameThumbs = useMemo(() => {
+    const seen = new Set<string>()
+    const pool: { title: string; imageUrl: string }[] = []
+    for (const sec of data.sections) {
+      for (const g of sec.games) {
+        if (g.imageUrl && !seen.has(g.id)) {
+          seen.add(g.id)
+          pool.push({ title: g.title, imageUrl: g.imageUrl })
+        }
+      }
+    }
+    return pool
+  }, [data.sections])
 
   const q = searchQuery.trim().toLowerCase()
 
@@ -280,29 +327,54 @@ export function GameLobbyView({
         </div>
       )}
 
-      {/* Recent Winners Strip */}
-      <div className="rounded-[10px] border border-border-subtle bg-white p-1.5 shadow-2xs md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto md:gap-2.5 md:py-0.5">
-          {data.winners.map((winner) => (
-            <div
-              key={winner.id}
-              className="flex shrink-0 items-center gap-2.5 rounded-[8px] border border-border-divider bg-surface-muted px-2.5 py-2 md:h-10 md:border-border-subtle md:bg-white md:px-3 md:py-0 md:shadow-2xs"
-            >
-              <span
-                className={`h-9 w-9 shrink-0 rounded-[6px] md:h-6 md:w-6 md:rounded-[4px] ${winner.accentColor}`}
-              />
-              <div className="flex flex-col md:flex-row md:items-center md:gap-1">
-                <strong className="text-[13px] font-bold leading-tight text-status-success md:order-2 md:text-xs">
-                  {winner.amount}
-                </strong>
-                <span className="text-[11px] leading-tight text-text-body md:order-1 md:text-xs">
-                  {winner.userMask} just won
-                </span>
+      {/* Recent Winners Strip (Continuous Right-to-Left Marquee with Game Thumbnails) */}
+      {data.winners.length > 0 && (
+        <div className="overflow-hidden rounded-[10px] border border-border-subtle bg-white p-1.5 shadow-2xs md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+          <div className="animate-winners-marquee flex w-max items-center md:py-0.5">
+            {[0, 1].map((copyIdx) => (
+              <div
+                key={copyIdx}
+                aria-hidden={copyIdx === 1}
+                className="flex shrink-0 items-center gap-2 pr-2 md:gap-2.5 md:pr-2.5"
+              >
+                {data.winners.map((winner, idx) => {
+                  const thumb =
+                    winnerGameThumbs.length > 0
+                      ? winnerGameThumbs[idx % winnerGameThumbs.length]
+                      : undefined
+                  return (
+                    <div
+                      key={`${copyIdx}-${winner.id}`}
+                      className="flex shrink-0 items-center gap-2.5 rounded-[8px] border border-border-divider bg-surface-muted px-2.5 py-2 md:h-10 md:border-border-subtle md:bg-white md:px-3 md:py-0 md:shadow-2xs"
+                    >
+                      {thumb ? (
+                        <img
+                          src={thumb.imageUrl}
+                          alt={thumb.title}
+                          loading="lazy"
+                          className={`h-9 w-9 shrink-0 rounded-[6px] object-cover md:h-7 md:w-7 md:rounded-[4px] ${winner.accentColor}`}
+                        />
+                      ) : (
+                        <span
+                          className={`h-9 w-9 shrink-0 rounded-[6px] md:h-7 md:w-7 md:rounded-[4px] ${winner.accentColor}`}
+                        />
+                      )}
+                      <div className="flex flex-col md:flex-row md:items-center md:gap-1">
+                        <strong className="text-[13px] font-bold leading-tight text-status-success md:order-2 md:text-xs">
+                          {winner.amount}
+                        </strong>
+                        <span className="text-[11px] leading-tight text-text-body md:order-1 md:text-xs">
+                          {winner.userMask} just won
+                        </span>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Single Category Grid View OR All Category Rubric Rows */}
       {categoryId ? (
@@ -329,43 +401,71 @@ export function GameLobbyView({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-              {selectedSection.games.map((game) => (
-                <button
-                  key={game.id}
-                  type="button"
-                  onClick={() => {
-                    if (!user) {
-                      openAuthModal('login')
-                      return
-                    }
-                    navigate(`/games/${encodeURIComponent(game.id)}`, {
-                      state: { game },
-                    })
-                  }}
-                  className={`group relative flex h-[126px] cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] bg-gradient-to-br ${game.gradient} p-3 text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:h-[137px]`}
-                >
-                  {game.imageUrl && (
-                    <img
-                      src={game.imageUrl}
-                      alt={game.title}
-                      loading="lazy"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
+            {(() => {
+              const maxVisible = visibleRows * gridCols
+              const visibleGames = selectedSection.games.slice(0, maxVisible)
+              const remaining = selectedSection.games.length - visibleGames.length
 
-                  <div className="relative z-10 flex items-start justify-between">
-                    {game.isNew ? (
-                      <span className="rounded-[4px] bg-status-live px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
-                        NEW
-                      </span>
-                    ) : (
-                      <span />
-                    )}
+              return (
+                <>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                    {visibleGames.map((game) => (
+                      <button
+                        key={game.id}
+                        type="button"
+                        onClick={() => {
+                          if (!user) {
+                            openAuthModal('login')
+                            return
+                          }
+                          navigate(`/games/${encodeURIComponent(game.id)}`, {
+                            state: { game },
+                          })
+                        }}
+                        className={`group relative flex h-[126px] cursor-pointer flex-col justify-between overflow-hidden rounded-[10px] bg-gradient-to-br ${game.gradient} p-3 text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:h-[137px]`}
+                      >
+                        {game.imageUrl && (
+                          <img
+                            src={game.imageUrl}
+                            alt={game.title}
+                            loading="lazy"
+                            className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        )}
+
+                        <div className="relative z-10 flex items-start justify-between">
+                          {game.isNew ? (
+                            <span className="rounded-[4px] bg-status-live px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                              NEW
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                </button>
-              ))}
-            </div>
+
+                  {remaining > 0 && (
+                    <div className="flex flex-col items-center gap-1.5 pt-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleRows((prev) => prev + GRID_ROWS_STEP)
+                        }
+                        className="h-10 cursor-pointer rounded-[8px] bg-navy-800 px-6 text-xs font-bold text-white shadow-2xs transition hover:bg-navy-700"
+                      >
+                        Load more
+                      </button>
+                      <span className="text-[11px] text-text-muted">
+                        Showing {visibleGames.length} of{' '}
+                        {selectedSection.games.length} games
+                      </span>
+                    </div>
+                  )}
+                </>
+              )
+            })()}
           </section>
         ) : (
           <div className="rounded-[10px] border border-border-subtle bg-white p-8 text-center shadow-2xs">
@@ -394,8 +494,8 @@ export function GameLobbyView({
               <LobbyCategoryRow
                 key={section.id}
                 section={section}
-                games={games}
-                basePath={basePath}
+                games={games.slice(0, ROW_MAX_GAMES)}
+                categoryPath={getCategoryPath(section.id)}
               />
             )
           })}

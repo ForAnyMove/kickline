@@ -2,20 +2,30 @@ import { ASSETS } from '@/assets/images'
 import type { HomePageData, NavItem } from '@/types/casino'
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', path: '/' },
-  { id: 'sport', label: 'Sport', path: '/sport' },
-  { id: 'live', label: 'Live', path: '/live' },
-  { id: 'aviator', label: 'Aviator', path: '/aviator' },
-  { id: 'casino', label: 'Casino', path: '/casino' },
-  { id: 'crash', label: 'Crash', path: '/crash' },
-  { id: 'quick-games', label: 'Quick Games', path: '/quick-games' },
-  { id: 'live-casino', label: 'Live Casino', path: '/live-casino' },
-  { id: 'slots', label: 'Slots', path: '/slots' },
-  { id: 'lucky-numbers', label: 'Lucky Numbers', path: '/lucky-numbers' },
-  { id: 'esports', label: 'Esports', path: '/esports' },
-  { id: 'virtuals', label: 'Virtuals', path: '/virtuals' },
-  { id: 'promotions', label: 'Promotions', path: '/promotions' },
+  { id: 'home', label: 'Home', path: '/', icon: 'nav-home' },
+  { id: 'sport', label: 'Sport', path: '/sport', icon: 'nav-sport' },
+  { id: 'live', label: 'Live', path: '/live', icon: 'nav-live' },
+  { id: 'casino', label: 'Casino', path: '/casino', icon: 'nav-casino' },
+  { id: 'slots', label: 'Slots', path: '/slots', icon: 'nav-slots', casinoCategoryId: 'slot' },
+  { id: 'new', label: 'New', path: '/new', icon: 'section-spark', casinoCategoryId: 'new' },
+  { id: 'crash', label: 'Crash', path: '/crash', icon: 'nav-crash', casinoCategoryId: 'crash' },
+  { id: 'jackpots', label: 'Jackpots', path: '/jackpots', icon: 'section-jackpots', casinoCategoryId: 'jackpots' },
+  { id: 'exclusives', label: 'Exclusives', path: '/exclusives', icon: 'section-exclusives', casinoCategoryId: 'exclusives' },
+  { id: 'drops-wins', label: 'Drops & wins', path: '/drops-wins', icon: 'section-drop', casinoCategoryId: 'drops-wins' },
+  { id: 'live-casino', label: 'Live Casino', path: '/live-casino', icon: 'nav-live-casino', casinoCategoryId: 'live-casino' },
+  { id: 'tables', label: 'Tables', path: '/tables', icon: 'nav-casino', casinoCategoryId: 'tables' },
+  { id: 'instant-games', label: 'Instant games', path: '/instant-games', icon: 'nav-quick-games', casinoCategoryId: 'instant-games' },
+  { id: 'lite-games', label: 'Lite games', path: '/lite-games', icon: 'section-lite', casinoCategoryId: 'lite-games' },
+  { id: 'promotions', label: 'Promotions', path: '/promotions', icon: 'nav-promotions' },
 ]
+
+export const CASINO_CATEGORY_PATH_BY_ID: Record<string, string> =
+  Object.fromEntries(
+    NAV_ITEMS.filter((item) => item.casinoCategoryId).map((item) => [
+      item.casinoCategoryId!,
+      item.path,
+    ])
+  )
 
 export const MOCK_HOME_DATA: HomePageData = {
   heroOffers: [
@@ -46,7 +56,7 @@ export const MOCK_HOME_DATA: HomePageData = {
       title: 'it flies away',
       subtitle: 'Play crash games with instant rounds.',
       ctaLabel: 'Play now',
-      ctaPath: '/aviator',
+      ctaPath: '/crash',
       imageUrl: ASSETS.hero.aviator,
     },
     {
@@ -147,14 +157,14 @@ export const MOCK_HOME_DATA: HomePageData = {
       id: 'jackpots',
       title: 'Jackpots',
       countLabel: '1,800+ games',
-      path: '/casino',
+      path: '/jackpots',
       imageUrl: ASSETS.games.jackpots,
     },
     {
       id: 'drops-wins',
       title: 'Drops & wins',
       countLabel: '1,800+ games',
-      path: '/casino',
+      path: '/drops-wins',
       imageUrl: ASSETS.games.dropsWins,
     },
     {
@@ -168,21 +178,21 @@ export const MOCK_HOME_DATA: HomePageData = {
       id: 'lite-games',
       title: 'Lite Games',
       countLabel: '1,800+ games',
-      path: '/quick-games',
+      path: '/lite-games',
       imageUrl: ASSETS.games.lite,
     },
     {
       id: 'tables',
       title: 'Tables',
       countLabel: '1,800+ games',
-      path: '/casino',
+      path: '/tables',
       imageUrl: ASSETS.games.tables,
     },
     {
       id: 'instant-games',
       title: 'Instant Games',
       countLabel: '1,800+ games',
-      path: '/quick-games',
+      path: '/instant-games',
       imageUrl: ASSETS.games.instant,
     },
   ],
